@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>SaveData — YouTube Siêu Tiết Kiệm 4G</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Fixed Header -->
+    <header class="yt-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-dot">▶</span>
+          <span>SaveData</span>
+        </div>
+        <div class="savings-pill" id="savings-pill" title="Dung lượng 4G đã tiết kiệm">
+          <span class="dot"></span>
+          <span id="savings-text">Tiết kiệm 0 KB</span>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-bar">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Tìm video YouTube hoặc dán link YouTube..."
+          autocomplete="off"
+        />
+        <button type="submit" id="search-btn">Tìm</button>
+      </form>
+
+      <!-- Quality Presets -->
+      <div class="preset-bar" role="group" aria-label="Chất lượng tiết kiệm 4G">
+        <button class="preset-btn active" data-preset="audio32">🎧 32k (~14MB/h)</button>
+        <button class="preset-btn" data-preset="audio64">🎵 64k (~28MB/h)</button>
+        <button class="preset-btn" data-preset="v144">📱 144p (~45MB/h)</button>
+        <button class="preset-btn" data-preset="v240">📺 240p (~90MB/h)</button>
+        <button class="preset-btn" data-preset="v360">🎬 360p (~160MB/h)</button>
+        <button class="preset-btn" data-preset="v720">✨ 720p (~220MB/h)</button>
+        <button class="preset-btn" data-preset="v1080">🔥 1080p nén (~380MB/h)</button>
+      </div>
+    </header>
+
+    <!-- Main Scroll Area -->
+    <main class="yt-main">
+      <!-- Active Player Card -->
+      <section id="player-section" class="player-section hidden">
+        <div class="player-box" id="player-box">
+          <!-- Audio or Video element injected here -->
+        </div>
+        <div class="player-meta">
+          <h2 id="now-title">Đang tải...</h2>
+          <div class="player-sub">
+            <span id="now-channel"></span>
+            <span id="now-estimate" class="est-badge"></span>
+          </div>
+          <div class="player-tip" id="player-tip">
+            Không quảng cáo • Đang phát qua máy chủ nén tại nhà
+          </div>
+        </div>
+      </section>
+
+      <!-- Status / Loading -->
+      <div id="status-msg" class="status-msg hidden"></div>
+
+      <!-- Empty / Quick Suggestions -->
+      <section id="empty-state" class="empty-state">
+        <div class="hero-card">
+          <h1>SaveData — YouTube Siêu Tiết Kiệm 4G</h1>
+          <p>
+            Máy tính ở nhà tải video từ YouTube, nén xuống dung lượng siêu nhỏ (Opus 32kbps hoặc 144p/240p/360p) và loại bỏ 100% quảng cáo trước khi gửi qua 4G.
+          </p>
+          <div class="quick-tags">
+            <button class="tag-btn" data-q="nhạc chill lofi">🎧 Nhạc Lofi</button>
+            <button class="tag-btn" data-q="podcast tiếng việt">🎙️ Podcast</button>
+            <button class="tag-btn" data-q="tin tức thời sự hôm nay">📰 Tin tức</button>
+            <button class="tag-btn" data-q="nhạc trẻ remix">🎵 Nhạc trẻ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Results -->
+      <section id="results-list" class="results-list"></section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
