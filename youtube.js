@@ -121,8 +121,8 @@ async function resolveDirectUrls(videoId, isAudioOnly, maxHeight) {
   }
 
   const formatSelector = isAudioOnly
-    ? 'bestaudio[ext=webm]/bestaudio/best'
-    : `bestvideo[height<=${maxHeight}]+bestaudio/best[height<=${maxHeight}]/best`;
+    ? 'bestaudio[protocol=https][ext=webm]/bestaudio[protocol=https]/bestaudio/best'
+    : `bestvideo[height<=${maxHeight}][protocol=https]+bestaudio[protocol=https]/best[height<=${maxHeight}][protocol=https]/bestvideo[height<=${maxHeight}]+bestaudio/best`;
 
   const out = await runYtDlp([
     '-f',
