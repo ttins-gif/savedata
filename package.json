@@ -1,0 +1,15 @@
+{
+  "name": "savedata",
+  "version": "1.0.0",
+  "description": "SaveData — Home YouTube Data Compression App (PWA)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "compression": "^1.7.5",
+    "express": "^4.21.2",
+    "sharp": "^0.33.5"
+  }
+}
