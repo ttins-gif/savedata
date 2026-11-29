@@ -257,6 +257,8 @@ function createYouTubeRouter(stats) {
         '-vf', `scale=-2:${scaleH}`,
         '-pix_fmt', 'yuv420p',
         '-c:v', 'libx264',
+        '-profile:v', 'baseline',
+        '-level', '3.1',
         '-preset', 'ultrafast',
         '-tune', 'zerolatency',
         '-g', '48',
