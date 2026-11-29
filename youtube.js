@@ -255,9 +255,11 @@ function createYouTubeRouter(stats) {
       ffArgs = [
         ...inputArgs,
         '-vf', `scale=-2:${scaleH}`,
+        '-pix_fmt', 'yuv420p',
         '-c:v', 'libx264',
-        '-preset', preset === 'v1080' ? 'veryfast' : 'ultrafast',
+        '-preset', 'ultrafast',
         '-tune', 'zerolatency',
+        '-g', '48',
         '-b:v', vBitrate,
         '-maxrate', vBitrate,
         '-bufsize', bufSize,
@@ -265,7 +267,8 @@ function createYouTubeRouter(stats) {
         '-c:a', 'aac',
         '-b:a', aBitrate,
         '-ac', preset === 'v144' ? '1' : '2',
-        '-movflags', 'frag_keyframe+empty_moov+faststart',
+        '-movflags', 'frag_keyframe+empty_moov+default_base_moof',
+        '-frag_duration', '1000000',
         '-f', 'mp4',
         'pipe:1',
       ];
