@@ -301,8 +301,8 @@ function createYouTubeRouter(stats) {
       if (!res.headersSent) res.status(502).end();
     });
 
-    req.on('close', () => {
-      if (!ff.killed) ff.kill('SIGKILL');
+    res.on('close', () => {
+      if (!res.writableEnded && !ff.killed) ff.kill('SIGKILL');
     });
   });
 
