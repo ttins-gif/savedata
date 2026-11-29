@@ -1,4 +1,4 @@
-const CACHE_NAME = 'savedata-shell-v6';
+const CACHE_NAME = 'savedata-shell-v7';
 const SHELL_ASSETS = ['/', '/style.css', '/app.js', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
