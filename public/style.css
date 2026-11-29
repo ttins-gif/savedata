@@ -128,9 +128,8 @@ html, body {
 
 .preset-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
   padding-bottom: 2px;
 }
 
