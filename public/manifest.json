@@ -1,0 +1,17 @@
+{
+  "name": "SaveData — YouTube Siêu Tiết Kiệm 4G",
+  "short_name": "SaveData",
+  "description": "Xem và nghe YouTube siêu tiết kiệm 4G/5G qua máy chủ nén tại nhà",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
