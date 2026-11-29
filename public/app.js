@@ -60,17 +60,34 @@
     const streamUrl = `/api/yt/stream?id=${encodeURIComponent(video.id)}&preset=${encodeURIComponent(state.preset)}`;
     const isAudio = state.preset === 'audio32' || state.preset === 'audio64';
 
+    const playerTip = document.getElementById('player-tip');
+    playerTip.textContent = '⏳ Đang tải & nén luồng từ máy chủ ở nhà (chờ 2–5 giây)...';
+
     if (isAudio) {
       playerBox.innerHTML = `
         <div class="audio-cover">
           <img src="${video.thumbUrl}" alt="" />
-          <audio controls autoplay playsinline src="${streamUrl}"></audio>
+          <audio id="active-media" controls autoplay playsinline src="${streamUrl}"></audio>
         </div>
       `;
     } else {
       playerBox.innerHTML = `
-        <video controls autoplay playsinline poster="${video.thumbUrl}" src="${streamUrl}"></video>
+        <video id="active-media" controls autoplay playsinline poster="${video.thumbUrl}" src="${streamUrl}"></video>
       `;
+    }
+
+    const media = document.getElementById('active-media');
+    if (media) {
+      media.addEventListener('playing', () => {
+        playerTip.textContent = '✅ Đang phát (không quảng cáo • đã nén tiết kiệm 4G)';
+      });
+      media.addEventListener('error', () => {
+        const code = media.error ? media.error.code : '?';
+        playerTip.textContent = `❌ Lỗi phát luồng (mã ${code}). Hãy thử bấm lại hoặc đổi mức chất lượng.`;
+      });
+      media.play().catch(() => {
+        playerTip.textContent = '▶ Đã sẵn sàng — bấm nút Play trên khung video để phát.';
+      });
     }
 
     if ('mediaSession' in navigator) {
