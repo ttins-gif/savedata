@@ -20,9 +20,12 @@
           <span class="brand-dot">▶</span>
           <span>SaveData</span>
         </div>
-        <div class="savings-pill" id="savings-pill" title="Dung lượng 4G đã tiết kiệm">
-          <span class="dot"></span>
-          <span id="savings-text">Tiết kiệm 0 KB</span>
+        <div class="header-actions">
+          <button id="btn-install" class="install-btn" title="Cài SaveData thành app trên điện thoại">📲 Cài App</button>
+          <div class="savings-pill" id="savings-pill" title="Dung lượng 4G đã tiết kiệm">
+            <span class="dot"></span>
+            <span id="savings-text">Tiết kiệm 0 KB</span>
+          </div>
         </div>
       </div>
 
@@ -89,6 +92,36 @@
       <!-- Search Results -->
       <section id="results-list" class="results-list"></section>
     </main>
+
+    <!-- Install App Modal -->
+    <div id="install-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📲 Cài đặt App SaveData</h2>
+          <button id="btn-close-install" class="close-btn">✕</button>
+        </div>
+        <div class="modal-body">
+          <p id="install-desc">Cài <strong>SaveData</strong> ra màn hình chính điện thoại để mở nhanh như ứng dụng riêng (toàn màn hình, không thanh địa chỉ).</p>
+          <button id="btn-trigger-install" class="install-primary hidden">Cài đặt ngay (1 chạm)</button>
+          <div id="install-guide" class="install-guide">
+            <div class="guide-box">
+              <strong>📱 Trên Android (Chrome / Edge):</strong>
+              <ol>
+                <li>Bấm dấu <strong>⋮</strong> (góc trên bên phải trình duyệt).</li>
+                <li>Chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào màn hình chính</strong>.</li>
+              </ol>
+            </div>
+            <div class="guide-box">
+              <strong>🍎 Trên iPhone / iPad (Safari):</strong>
+              <ol>
+                <li>Bấm nút <strong>Chia sẻ (⬆)</strong> ở thanh dưới cùng.</li>
+                <li>Kéo xuống chọn <strong>Thêm vào màn hình chính (Add to Home Screen)</strong> -> <strong>Thêm</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="/app.js"></script>
