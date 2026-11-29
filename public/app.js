@@ -188,6 +188,42 @@
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
 
+  // PWA Install App button & modal
+  const btnInstall = document.getElementById('btn-install');
+  const installModal = document.getElementById('install-modal');
+  const btnCloseInstall = document.getElementById('btn-close-install');
+  const btnTriggerInstall = document.getElementById('btn-trigger-install');
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (btnTriggerInstall) btnTriggerInstall.classList.remove('hidden');
+  });
+
+  if (btnInstall && installModal) {
+    btnInstall.addEventListener('click', () => {
+      installModal.classList.remove('hidden');
+    });
+    btnCloseInstall.addEventListener('click', () => {
+      installModal.classList.add('hidden');
+    });
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) installModal.classList.add('hidden');
+    });
+  }
+
+  if (btnTriggerInstall) {
+    btnTriggerInstall.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnTriggerInstall.classList.add('hidden');
+      installModal.classList.add('hidden');
+    });
+  }
+
   syncPresetUI();
   refreshStats();
   setInterval(refreshStats, 4000);
